@@ -37,7 +37,8 @@ class S3Upload {
                 Body: buffer
             };
             // The .promise() is not needed with v3 send, as it returns a promise already
-            return await this.S3.send(new PutObjectCommand(params)); // Returns { Bucket, Key, Location, ETag }
+            await this.S3.send(new PutObjectCommand(params)); // Returns { Bucket, Key, Location, ETag }
+            return { key: Key };
         } catch (error) {
             throw error;
         }

@@ -39,7 +39,7 @@ class CalmController {
   }
 
   async insert(req, res, next) {
-    console.log(req.user,"user  ----------------");
+    //console.log(req.user,"user  ----------------");
 
     try {
       // if Authorized, Set Created By

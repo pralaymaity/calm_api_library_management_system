@@ -15,13 +15,13 @@ class BookController extends CalmController {
   }
 
   async insert(req, res, next) {
-    console.log(req.user, "user  ----------------");
+    //console.log(req.user, "user  ----------------");
 
     try {
       // if Authorized, Set Created By
 
       if (req.user.role !== "admin") {
-        throw new CalmError("UNAUTHORIZED_ERROR")
+        throw new CalmError("UNAUTHORIZED_ERROR");
       }
       if (req.user) {
         req.body.createdBy = req.user._id;
@@ -31,6 +31,33 @@ class BookController extends CalmController {
       );
 
       res.sendCalmResponse(new this.dto.GetDTO(response.data));
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  async insertBulk(req, res, next) {
+    //console.log(req.body, "book controller +++++++++++++++++");
+    //console.log(req.user, "book controller +++++++++++++++++");
+    //console.log(req.file, "book controller +++++++++++++++++");
+
+    try {
+      // if Authorized, Set Created By
+
+      if (req.user.role !== "admin") {
+        throw new CalmError("UNAUTHORIZED_ERROR");
+      }
+      if (req.user) {
+        req.body.createdBy = req.user._id;
+      }
+
+      const bulkData = req.file;
+
+      const response = await this.service.insertBulk(bulkData);
+
+      //console.log(response, "book controller ++++++++++++++++");
+
+      res.sendCalmResponse(response.data);
     } catch (e) {
       next(e);
     }

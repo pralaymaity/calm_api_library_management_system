@@ -134,14 +134,15 @@ class AuthService extends CalmService {
       // Check the token is a valid JWT
       const user = await this.model.decodeToken(token);
 
-      console.log(user, "++++++++++++++++++++++++++++++");
+      //console.log(user, "++++++++++++++++++++++++++++++");
       
 
       if (!user) {
         throw new CalmError("UNAUTHORIZED_ERROR");
       }
       // Check the Extracted user is active in DB
-      const userFromDb = await this.userService.get(user._id);
+      const userFromDb = await this.userService.
+      get(user._id);
 
       if (userFromDb.data) {
         return userFromDb.data;
