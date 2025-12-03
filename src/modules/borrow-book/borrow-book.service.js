@@ -12,16 +12,11 @@ class BorrowBookService extends CalmService {
 
   async insert(data) {
     try {
-      //console.log(data, "+++++++++++++++");
-
       const editBooks = await this.book.findOne({ _id: data.bookId });
-      //console.log(editBooks);
 
       const item = await this.model.create(data);
 
       editBooks.availableCopies = editBooks.availableCopies - 1;
-
-      //console.log(editBooks);
 
       await editBooks.save();
 
@@ -35,14 +30,11 @@ class BorrowBookService extends CalmService {
   }
 
   async returnBook(data) {
-    // console.log(data, "service data++++++++++++++++++++");
-
     try {
       const returnBooks = await this.model.findOne({
         bookId: data.bookId,
         memberId: data.memberId,
       });
-      //console.log(returnBooks, "borrow-record service ++++++++++++++++++");
 
       const updateBook = await this.book.findOne({ _id: data.bookId });
 

@@ -21,27 +21,16 @@ class AuthService extends CalmService {
    * @returns {Promise<any>}
    */
   async login(email, password) {
-    //console.log(email , password);
-    //console.log(this.userService);
-
     const { data } = await this.userService.findByEmail(email, true);
     const user = data;
-    //console.log(user, "+++++++++++++++++++++++++++");
 
     if (!user) {
       // User not found
       throw new CalmError("VALIDATION_ERROR", "Invalid Email");
     } else {
-      // Process Login
       try {
-        // if ( !user.status ) {
-        //     throw new CalmError('VALIDATION_ERROR', 'Account is Inactive');
-        // }
-
         // Check Password
         const passwordMatched = await user.comparePassword(password);
-
-        //console.log(passwordMatched);
 
         if (!passwordMatched) {
           throw new CalmError("VALIDATION_ERROR", "Invalid Password");
@@ -134,25 +123,22 @@ class AuthService extends CalmService {
       // Check the token is a valid JWT
       const user = await this.model.decodeToken(token);
 
-      //console.log(user, "++++++++++++++++++++++++++++++");
       
 
       if (!user) {
         throw new CalmError("UNAUTHORIZED_ERROR");
       }
       // Check the Extracted user is active in DB
-      const userFromDb = await this.userService.
-      get(user._id);
+      const userFromDb = await this.userService.get(user._id);
 
       if (userFromDb.data) {
         return userFromDb.data;
       }
       throw new CalmError("UNAUTHORIZED_ERROR");
     } catch (e) {
-        console.log("erorrrrr", e);
-        
+      console.log("erorrrrr", e);
+
       throw new CalmError("UNAUTHORIZED_ERROR");
-      
     }
   }
 

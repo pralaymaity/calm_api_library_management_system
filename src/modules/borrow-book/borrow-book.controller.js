@@ -14,8 +14,6 @@ class BorrowBookController extends CalmController {
   }
 
   async insert(req, res, next) {
-    //console.log(req.body, "borrow-book controller ++++++++++++++++++++");
-
     try {
       if (req.user.role !== "user") {
         throw new CalmError("UNAUTHORIZED_ERROR");
@@ -35,8 +33,6 @@ class BorrowBookController extends CalmController {
   }
 
   async returnBook(req, res, next) {
-    //console.log(req.body, "return book++++++++++++++");
-
     try {
       if (req.user.role !== "user") {
         throw new CalmError("UNAUTHORIZED_ERROR");

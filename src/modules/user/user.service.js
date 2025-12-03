@@ -10,8 +10,6 @@ class UserService extends CalmService {
   }
 
   async findByEmail(email, includePassword = false) {
-   // console.log(email, includePassword);
-
     let query = this.model.findByEmail(email);
 
     if (includePassword) {
@@ -21,20 +19,19 @@ class UserService extends CalmService {
     const data = await query;
     return { data };
   }
-      async get( id ) {
-        
-        try {
-            const item = await this.model.findById( id )
+  async get(id) {
+    try {
+      const item = await this.model.findById(id);
 
-            if ( !item ) {
-                throw new Error('NOT_FOUND_ERROR');
-            }
+      if (!item) {
+        throw new Error("NOT_FOUND_ERROR");
+      }
 
-            return { 'data': item.toJSON() };
-        } catch ( errors ) {
-            throw errors;
-        }
+      return { data: item.toJSON() };
+    } catch (errors) {
+      throw errors;
     }
+  }
 }
 
 module.exports = { UserService };

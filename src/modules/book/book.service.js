@@ -20,10 +20,8 @@ class BookService extends CalmService {
       const genreName = data.genreName;
 
       let foundGenre = await this.genreModel.findOne({ genreName });
-      console.log(foundGenre);
 
       let foundAuthor = await this.authorModel.findOne({ authorName });
-      console.log(foundAuthor);
 
       if (!foundAuthor) {
         foundAuthor = await this.authorModel.create({ authorName });
@@ -42,8 +40,6 @@ class BookService extends CalmService {
         availableCopies: data.availableCopies,
       };
 
-      console.log(bookData);
-
       const item = await this.model.create(bookData);
 
       return { data: item };
@@ -53,14 +49,10 @@ class BookService extends CalmService {
   }
 
   async insertBulk(data) {
-    //console.log(data, "book service +++++++++++++++ ");
-
     const workBook = xlsx.read(data.buffer, { type: "buffer" });
     const sheetName = workBook.SheetNames[0];
     const sheet = workBook.Sheets[sheetName];
     const jsonData = xlsx.utils.sheet_to_json(sheet);
-
-    //console.log(jsonData, "book service json data +++++++++++++");
 
     try {
       const newBooks = [];
@@ -71,15 +63,12 @@ class BookService extends CalmService {
         const genreName = document.genreName;
 
         let foundGenre = await this.genreModel.findOne({ genreName });
-        //console.log(foundGenre);
 
         if (!foundGenre) {
           foundGenre = await this.genreModel.create({ genreName });
         }
-        //console.log(foundGenre);
 
         let foundAuthor = await this.authorModel.findOne({ authorName });
-        //console.log(foundAuthor);
 
         if (!foundAuthor) {
           foundAuthor = await this.authorModel.create({ authorName });
@@ -94,8 +83,6 @@ class BookService extends CalmService {
           availableCopies: document.availableCopies,
         };
 
-        //console.log(bookData);
-
         const item = await this.model.create(bookData);
         newBooks.push(item);
       }
@@ -106,11 +93,7 @@ class BookService extends CalmService {
   }
 
   async getAll(query, ops = {}) {
-    //console.log("call from bookService ");
-
     let populateFields = this.populateFields;
-
-    //console.log(populateFields);
 
     if (Array.isArray(ops.populateFields)) {
       populateFields = ops.populateFields;
@@ -140,8 +123,6 @@ class BookService extends CalmService {
 
   async get(id, ops = {}) {
     let populateFields = this.populateFields;
-
-    //console.log(populateFields , "book service get method +++++++++++++++++++");
 
     if (Array.isArray(ops.populateFields)) {
       populateFields = ops.populateFields;

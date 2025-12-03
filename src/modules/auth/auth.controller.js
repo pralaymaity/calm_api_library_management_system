@@ -20,8 +20,7 @@ class AuthController {
   async login(req, res, next) {
     try {
       const loginData = new this.dto.LoginRequestDTO(req.body);
-      //console.log(loginData,"++++++++++++++++++++++++++");
-      
+
       const response = await this.service.login(
         loginData.email,
         loginData.password
@@ -33,8 +32,6 @@ class AuthController {
   }
 
   async register(req, res, next) {
-    //console.log(req.body);
-
     try {
       const registerData = new this.dto.RegisterRequestDTO({ ...req.body });
 
