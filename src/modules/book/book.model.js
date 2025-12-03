@@ -11,12 +11,20 @@ class Book {
                 'type': String,
                 'required': true,
             },
-            'author': {
+            'hsnCode': {
                 'type': String,
+                'unique': true,
+                'required': true, 
+
+            },
+            'authorId': {
+                'type': Schema.Types.ObjectId,
+                'ref':"author",
                 'required': true,
             },
-            'genre': {
-                'type': String,
+            'genreId': {
+                'type': Schema.Types.ObjectId,
+                'ref':"genre",
                 'required': true,
                 
             },

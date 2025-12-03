@@ -26,11 +26,9 @@ class BookController extends CalmController {
       if (req.user) {
         req.body.createdBy = req.user._id;
       }
-      const response = await this.service.insert(
-        new this.dto.InsertDTO(req.body)
-      );
+      const response = await this.service.insert(req.body);
 
-      res.sendCalmResponse(new this.dto.GetDTO(response.data));
+      res.sendCalmResponse(response.data);
     } catch (e) {
       next(e);
     }
@@ -58,6 +56,40 @@ class BookController extends CalmController {
       //console.log(response, "book controller ++++++++++++++++");
 
       res.sendCalmResponse(response.data);
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  async getAll(req, res, next) {
+
+   // console.log(req.query, "book controller ++++++++++++ get all");
+    
+    try {
+      if (req.user.role !== "admin") {
+        throw new CalmError("UNAUTHORIZED_ERROR");
+      }
+      const response = await this.service.getAll(req.query);
+      res.sendCalmResponse(
+        response.data.map((x) => new this.dto.GetDTO(x)),
+        { totalCount: response.total }
+      );
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  async get(req, res, next) {
+    //console.log(req.params);
+    const { id } = req.params;
+
+    try {
+      if (req.user.role !== "admin") {
+        throw new CalmError("UNAUTHORIZED_ERROR");
+      }
+      const response = await this.service.get(id);
+
+      res.sendCalmResponse(new this.dto.GetDTO(response.data));
     } catch (e) {
       next(e);
     }
